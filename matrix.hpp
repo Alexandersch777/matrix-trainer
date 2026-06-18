@@ -69,3 +69,11 @@ Matrix randomMatrix(int rows, int cols, long long low, long long high);
  * @return Матрица с определителем 1.
  */
 Matrix randomUnimodular(int size);
+
+/**
+ * @brief Возвращает размер матрицы по выбранному уровню сложности.
+ * @param level Уровень сложности: 1 — лёгкий, 2 — средний, 3 — сложный.
+ * @return Размер матрицы (2, 3 или 4).
+ * @throws std::runtime_error Если уровень не равен 1, 2 или 3.
+ */
+int sizeForLevel(int level);

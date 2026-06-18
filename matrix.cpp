@@ -31,7 +31,13 @@ Matrix multiply(const Matrix& a, const Matrix& b) {
     return result;
 }
 
-// Возвращает матрицу без строки skipRow и столбца skipCol.
+/**
+ * @brief Возвращает матрицу без строки skipRow и столбца skipCol.
+ * @param a Исходная матрица.
+ * @param skipRow Номер выбрасываемой строки.
+ * @param skipCol Номер выбрасываемого столбца.
+ * @return Матрица на единицу меньшего размера.
+ */
 static Matrix minorOf(const Matrix& a, int skipRow, int skipCol) {
     Matrix result;
     for (int i = 0; i < (int)a.size(); ++i) {
@@ -111,6 +117,19 @@ Matrix randomMatrix(int rows, int cols, long long low, long long high) {
         }
     }
     return result;
+}
+
+int sizeForLevel(int level) {
+    if (level == 1) {
+        return 2;
+    }
+    if (level == 2) {
+        return 3;
+    }
+    if (level == 3) {
+        return 4;
+    }
+    throw std::runtime_error("Неверный уровень сложности");
 }
 
 Matrix randomUnimodular(int size) {

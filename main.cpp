@@ -8,7 +8,10 @@
 #include <windows.h>
 #endif
 
-// Печатает матрицу на экран.
+/**
+ * @brief Печатает матрицу на экран.
+ * @param m Матрица для вывода.
+ */
 void printMatrix(const Matrix& m) {
     for (int i = 0; i < (int)m.size(); ++i) {
         std::cout << "  ";
@@ -19,7 +22,10 @@ void printMatrix(const Matrix& m) {
     }
 }
 
-// Читает одно целое число с клавиатуры, повторяя запрос при ошибке.
+/**
+ * @brief Читает с клавиатуры одно целое число, повторяя запрос при неверном вводе.
+ * @return Введённое целое число.
+ */
 long long readNumber() {
     long long x = 0;
     while (!(std::cin >> x)) {
@@ -30,7 +36,12 @@ long long readNumber() {
     return x;
 }
 
-// Читает матрицу размера rows x cols с клавиатуры.
+/**
+ * @brief Читает с клавиатуры матрицу заданного размера.
+ * @param rows Число строк.
+ * @param cols Число столбцов.
+ * @return Введённая матрица.
+ */
 Matrix readMatrix(int rows, int cols) {
     Matrix m = makeMatrix(rows, cols);
     std::cout << "Введите " << rows << "x" << cols << " чисел:\n";
@@ -42,7 +53,10 @@ Matrix readMatrix(int rows, int cols) {
     return m;
 }
 
-// Печатает "Верно" или "Неверно".
+/**
+ * @brief Печатает "Верно!" или "Неверно." в зависимости от результата.
+ * @param correct Верный ли ответ.
+ */
 void showResult(bool correct) {
     if (correct) {
         std::cout << "Верно!\n";
@@ -51,17 +65,13 @@ void showResult(bool correct) {
     }
 }
 
-// Проводит один раунд: спрашивает сложность и тип, даёт задание, проверяет ответ.
+/**
+ * @brief Проводит один раунд: спрашивает сложность и тип, выдаёт задание и проверяет ответ.
+ */
 void playRound() {
     std::cout << "\nСложность: 1) лёгкий  2) средний  3) сложный\n";
     int level = (int)readNumber();
-    int size = 2;
-    if (level == 2) {
-        size = 3;
-    }
-    if (level == 3) {
-        size = 4;
-    }
+    int size = sizeForLevel(level);
 
     std::cout << "Тип: 1) умножение  2) определитель  3) Гаусс  4) обратная\n";
     int type = (int)readNumber();
@@ -104,7 +114,10 @@ void playRound() {
     }
 }
 
-// Точка входа: запускает раунды, пока пользователь не выйдет.
+/**
+ * @brief Точка входа: запускает раунды в цикле, обрабатывает ошибки через try/catch.
+ * @return 0 при нормальном завершении, 1 при ошибке.
+ */
 int main() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);  // показывать русские буквы в консоли Windows

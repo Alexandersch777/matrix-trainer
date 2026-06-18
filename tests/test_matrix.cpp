@@ -47,6 +47,16 @@ TEST_CASE("Обратная матрица") {
     CHECK_THROWS_AS(inverse(nonUnit), std::runtime_error);
 }
 
+TEST_CASE("Размер по уровню сложности") {
+    CHECK(sizeForLevel(1) == 2);
+    CHECK(sizeForLevel(2) == 3);
+    CHECK(sizeForLevel(3) == 4);
+
+    // Неверный уровень сложности — должна быть ошибка.
+    CHECK_THROWS_AS(sizeForLevel(5), std::runtime_error);
+    CHECK_THROWS_AS(sizeForLevel(0), std::runtime_error);
+}
+
 TEST_CASE("Случайная унимодулярная матрица") {
     setSeed(123);
     for (int size = 2; size <= 4; ++size) {

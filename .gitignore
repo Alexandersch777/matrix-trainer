@@ -2,4 +2,6 @@
 *.o
 *.obj
 *.exe
-session.log
+.claude/
+.idea/
+РАЗБОР.md
